@@ -1,0 +1,44 @@
+# ---- build output (Unreal and the standalone tests)
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+.vscode/
+*.sln
+*.VC.db
+*.opensdf
+*.opendb
+*.sdf
+*.suo
+*.exe
+*.obj
+*.pdb
+Tools/*/build/
+Tools/QRTest/codes.txt
+__pycache__/
+
+# ---- Unreal assets made by Content/Python/build_skyfield_level.py (rebuild them, see README)
+Content/Maps/
+Content/SkyfieldRC/
+Content/Collections/
+Content/Developers/
+
+# ---- Fab / Quixel Megascans content: Fab's licence does not allow redistributing it.
+# Add it to your own copy from Fab (README: "Megaplants trees"); without it the Poly Haven fir is used.
+Content/Fab/
+Content/Megaplant_Library/
+
+# ---- large downloads: fetch them yourself (README: "Source data")
+SourceArt/Models/
+SourceArt/Terrain/Urseren/dem/
+SourceArt/Terrain/Urseren/ortho/
+SourceArt/Terrain/Urseren/ortho10/
+
+# ---- local scratch files
+preview.png
+*.tmp
+*.log
+
+# the old fictional valley (not used by the game)
+SourceArt/Terrain/Fictional/

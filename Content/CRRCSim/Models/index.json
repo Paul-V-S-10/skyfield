@@ -1,0 +1,245 @@
+[
+  {
+    "file": "Angel_S30E.xml",
+    "name": "Angel S30 E",
+    "description": "Sebart Angel S30 E, pattern setup. (http://www.sebart.com/) CRRCsim model created by Luca Gasparini.",
+    "categories": [
+      "Sports"
+    ],
+    "spanM": 1.28,
+    "hasPower": true
+  },
+  {
+    "file": "FlexiflyXLM.xml",
+    "name": "Flexifly XLM",
+    "description": "The Pemotec FlexiflyXLM (http://www.pemotec.com). A 1 m glider made of EPP.",
+    "categories": [
+      "Powered gliders",
+      "Electric",
+      "Foamies"
+    ],
+    "spanM": 1,
+    "hasPower": true
+  },
+  {
+    "file": "Generic_F3F.xml",
+    "name": "Generic F3F glider",
+    "description": "This is a generic glider model designed for high-speed slope soaring and F3F racing, of the kind of Crossfire, Skorpion and others. One among a number of nice 3D models can be selected, all sharing the same dynamic behaviour. Please select \"load mixer default\" to automatically setup the preset snap-flap setting. Aerodynamic and mass properties updated by Luca Gasparini.",
+    "categories": [
+      "Gliders",
+      "F3F"
+    ],
+    "spanM": 2.94,
+    "hasPower": false
+  },
+  {
+    "file": "PilatusB4.xml",
+    "name": "Pilatus B4 4.6m",
+    "description": "A large scale glider (4.6m) of the famous Pilatus B4 aerobatics sailplane. CRRCsim model updated by Luca Gasparini to provide a more realistic flight simulation.",
+    "categories": [
+      "Gliders"
+    ],
+    "spanM": 4.61,
+    "hasPower": false
+  },
+  {
+    "file": "PilatusB4_26.xml",
+    "name": "Pilatus B4 2.6m",
+    "description": "Pilatus B4 from Tangent (2.6m span). (http://www.tangent-modelltechnik.com) This model uses the same (scaled) 3D object as the original Pilatus B4, but aerodynamics and masses have been redefined to match as accurately as possible those of the Tangent-built RC glider. CRRCsim model updated by Luca Gasparini.",
+    "categories": [
+      "Gliders"
+    ],
+    "spanM": 2.58,
+    "hasPower": false
+  },
+  {
+    "file": "allegro.xml",
+    "name": "Allegro",
+    "description": "Allegro (including electric version) by Mark Drela. This plane has been automatically converted from allegro.air. Please update this text if you know more about it.",
+    "categories": [
+      "Gliders",
+      "Powered gliders",
+      "Electric"
+    ],
+    "spanM": 2,
+    "hasPower": true
+  },
+  {
+    "file": "apogee.xml",
+    "name": "Apogee",
+    "description": "Mark Drela's Apogee HLG http://www.charlesriverrc.org/articles/apogeehlg/markdrela_apogeehlg.htm",
+    "categories": [
+      "Gliders",
+      "F3K"
+    ],
+    "spanM": 0.91,
+    "hasPower": false
+  },
+  {
+    "file": "biplane2.xml",
+    "name": "Biplane 2",
+    "description": "This plane has been automatically converted from biplane2.air. Please update this text if you know more about it.",
+    "categories": [
+      "Sports"
+    ],
+    "spanM": 1.22,
+    "hasPower": true
+  },
+  {
+    "file": "fireworks3_d.xml",
+    "name": "Fireworks IIId",
+    "description": "A fully carbon SAL glider. Revised by Bob Parks and Mark Drela to better match handling of FWIII. Note that this was matched to Mark's personal FW3 which has more dihedral than normal.",
+    "categories": [
+      "Gliders",
+      "F3K"
+    ],
+    "spanM": 1.52,
+    "hasPower": false
+  },
+  {
+    "file": "gap65.xml",
+    "name": "Gap65",
+    "description": "Design by Pierpaolo Garofalo: http://pier.unirc.eu Graphic support by Jan Reucker: http://www.reucker-online.de Texture inspired by http://jr-foliendesign.de",
+    "categories": [
+      "Sports"
+    ],
+    "spanM": 1.8,
+    "hasPower": true
+  },
+  {
+    "file": "k2.xml",
+    "name": "K2",
+    "description": "FVK K2 http://www.fvk.de/K2.html High-performance F3J glider This file now contains three configurations which previously have been separate files.",
+    "categories": [
+      "Gliders",
+      "F3J",
+      "F3F"
+    ],
+    "spanM": 3.18,
+    "hasPower": false
+  },
+  {
+    "file": "mav.xml",
+    "name": "Mav",
+    "description": "This plane has been automatically converted from mav.air. Please update this text if you know more about it.",
+    "categories": [
+      "Gliders",
+      "Powered gliders",
+      "Electric"
+    ],
+    "spanM": 0.28,
+    "hasPower": true
+  },
+  {
+    "file": "melyan_01.xml",
+    "name": "Melyan 01",
+    "description": "This plane has been automatically converted from melyan_01.air. Please update this text if you know more about it.",
+    "categories": [
+      "Sports"
+    ],
+    "spanM": 1.22,
+    "hasPower": true
+  },
+  {
+    "file": "outrage.xml",
+    "name": "Outrage",
+    "description": "This plane has been automatically converted from outrage.air. Please update this text if you know more about it.",
+    "categories": [
+      "Gliders",
+      "F3J"
+    ],
+    "spanM": 3,
+    "hasPower": false
+  },
+  {
+    "file": "quickie01.xml",
+    "name": "Quickie 01",
+    "description": "This is a quick hack to get something which looks similar to a Rutan Quickie. It is far from perfect!",
+    "categories": [
+      "Sports",
+      "Electric"
+    ],
+    "spanM": 2,
+    "hasPower": true
+  },
+  {
+    "file": "sovereign.xml",
+    "name": "Sovereign",
+    "description": "LaserArts Sovereign http://www.laserartco.com/sovereign.htm",
+    "categories": [
+      "Gliders"
+    ],
+    "spanM": 2,
+    "hasPower": false
+  },
+  {
+    "file": "sport.xml",
+    "name": "Sport",
+    "description": "A typical glow engine aerobatics trainer. Features retractable and steerable gear.",
+    "categories": [
+      "Sports"
+    ],
+    "spanM": 1.22,
+    "hasPower": true
+  },
+  {
+    "file": "superzagi.xml",
+    "name": "Superzagi",
+    "description": "This plane has been automatically converted from superzagi.air. Please update this text if you know more about it.",
+    "categories": [
+      "Flying wings",
+      "Gliders",
+      "Powered gliders",
+      "Electric",
+      "Foamies"
+    ],
+    "spanM": 1.22,
+    "hasPower": true
+  },
+  {
+    "file": "supra_a.xml",
+    "name": "Supra",
+    "description": "Supra by Mark Drela. The Supra is a light-weight (48 oz.) 3.4 m glider designed for F3J/TD competitions. See http://www.charlesriverrc.org/articles/supra/supra.htm for more details. This model makes use of the spoiler input. AVL input files created by Mark Drela. Aerodynamic parameters calculated by Paul Jacobson. 3D model and XML file created by Jan Reucker. Revised by Bob Parks and Mark Drela",
+    "categories": [
+      "Gliders",
+      "F3J"
+    ],
+    "spanM": 3.4,
+    "hasPower": false
+  },
+  {
+    "file": "wasabi.xml",
+    "name": "Wasabi",
+    "description": "Wasabi, extreme aerobatic slope glider. (http://www.flybiwo.com/ and http://www.baudismodel.com/) To fully enjoy flying with Wasabi please select \"load mixer default\" to automatically setup the preset mixers (flap & spoiler compensation and snap-flap settings). For more info see suggestions in model/wasabi.xml and in documentation/models/Readmefirst_Wasabi.txt. CRRCsim model created by Luca Gasparini.",
+    "categories": [
+      "Gliders",
+      "Aerobatic"
+    ],
+    "spanM": 1.5,
+    "hasPower": false
+  },
+  {
+    "file": "zagi-xs.xml",
+    "name": "Zagi XS",
+    "description": "The famous Zagi XS from Trick R/C This .air file was derived from the original zagi.air. The mass was increased to fit the electric powered XS version, and the middle part of the wing was thickened.",
+    "categories": [
+      "Powered gliders",
+      "Electric",
+      "Flying wings",
+      "Foamies"
+    ],
+    "spanM": 1.22,
+    "hasPower": true
+  },
+  {
+    "file": "zipper.xml",
+    "name": "Zipper",
+    "description": "This file has been provided by birdworks@harborside.com http://www.harborside.com/~birdworks/bwhome.htm Thank you very much! Its aerodynamic parameters are nearly identical to those in zip60.air, but the appearance differs.",
+    "categories": [
+      "Flying wings",
+      "Gliders"
+    ],
+    "spanM": 2,
+    "hasPower": false
+  }
+]

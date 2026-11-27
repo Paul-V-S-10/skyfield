@@ -1,0 +1,69 @@
+{
+  "size": 4033,
+  "spacingM": 1.5,
+  "zScale": 556,
+  "location": [
+    -302400.0,
+    -302400.0,
+    0
+  ],
+  "scale": [
+    150.0,
+    150.0,
+    556
+  ],
+  "heightRangeM": [
+    -323.6488342285156,
+    1387.6759033203125
+  ],
+  "waterLevelM": null,
+  "axes": "column -> +X (north), row -> +Y (east); value = 32768 + h_cm * 128 / zScale",
+  "pilotStations": {
+    "airfield": {
+      "northM": -30,
+      "eastM": 0
+    },
+    "ridge": {
+      "northM": 600.0,
+      "eastM": 120.0,
+      "heightM": 219.43121337890625
+    }
+  },
+  "source": {
+    "name": "swissALTI3D 2 m, SWISSIMAGE 2 m",
+    "attribution": "(c) swisstopo",
+    "area": "Urseren",
+    "centerLV95": [
+      2687424.0,
+      1165226.0
+    ],
+    "azimuthDeg": -55.0,
+    "groundElevationM": 1431.8706970214844
+  },
+  "photo": {
+    "file": "Valley_Photo.png",
+    "size": 4096,
+    "u": "+X (north)",
+    "v": "+Y (east)"
+  },
+  "forest": {
+    "file": "Valley_Forest.r8",
+    "size": 1024
+  },
+  "photoDetail": {
+    "file": "Valley_PhotoDetail.jpg",
+    "size": 16384,
+    "halfM": 1200.0,
+    "source": "SWISSIMAGE 10 cm",
+    "u": "+X (north)",
+    "v": "+Y (east)"
+  },
+  "buildings": {
+    "file": "Valley_Buildings.bin",
+    "parts": "Building_Parts.bin",
+    "facades": "Valley_Facades.bin",
+    "footprints": "Valley_BuildingFootprints.json",
+    "count": 1538,
+    "source": "swissBUILDINGS3D 2.0 (2023), (c) swisstopo"
+  }
+}
