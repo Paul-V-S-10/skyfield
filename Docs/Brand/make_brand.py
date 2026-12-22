@@ -1,6 +1,6 @@
 """Skyfield RC logo - a falcon's head in three strokes - and everything made from it:
   Docs/Brand/          skyfield_logo.svg (page text colour), _black / _white SVG + PNG, skyfield_banner.png
-  SkyfieldFalcon.ico   Windows shortcut icon
+  SkyfieldNavy.ico   Windows shortcut icon
   Content/PhoneController/icon-192.png, icon-512.png   phone controller (home screen)
   Content/UI/skyfield_logo.svg   the simulator's title screen
 Needs Microsoft Edge (renders the SVG) and Pillow.  usage: python Docs/Brand/make_brand.py"""
@@ -11,7 +11,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-BLUE = '#1257e0'
+NAVY = '#0a0d1c'
 # 512 x 512 around the origin; the mark itself is about 450 x 320
 HEAD = ('M-230 44 C-176 -96 -56 -172 62 -164 C142 -158 198 -112 218 -22 C223 0 221 22 212 46 C204 10 186 -18 156 -34 C132 -47 104 -51 70 -50 C-30 -46 -130 -14 -230 44Z '
         'M56 -118 L136 -86 C106 -74 74 -84 56 -118Z '
@@ -51,16 +51,16 @@ def main():
         with open(os.path.join(HERE, name + '.svg'), 'w', encoding='utf-8') as f: f.write(s)
     os.makedirs(P('Content', 'UI'), exist_ok=True)
     with open(P('Content', 'UI', 'skyfield_logo.svg'), 'w', encoding='utf-8') as f: f.write(white)
-    square = lambda r: '<rect x="-256" y="-256" width="512" height="512" rx="%d" fill="%s"/>' % (r, BLUE)
+    square = lambda r: '<rect x="-256" y="-256" width="512" height="512" rx="%d" fill="%s"/>' % (r, NAVY)
     text = ('<g font-family="Bahnschrift, DIN Alternate, Segoe UI, sans-serif" transform="translate(565 284) skewX(-10)"><text font-size="160" font-weight="700" letter-spacing="5">SKYFIELD'
             '<tspan font-weight="300" dx="34">RC</tspan></text></g>')
-    banner = svg('<rect width="1640" height="460" fill="%s"/><g transform="translate(290 234) scale(.88)">%s</g>%s' % (BLUE, mark(1), text), '0 0 1640 460', '#ffffff')
+    banner = svg('<rect width="1640" height="460" fill="%s"/><g transform="translate(290 234) scale(.88)">%s</g>%s' % (NAVY, mark(1), text), '0 0 1640 460', '#ffffff')
     jobs = [(os.path.join(HERE, 'skyfield_logo_black.png'), black, 1024, 1024), (os.path.join(HERE, 'skyfield_logo_white.png'), white, 1024, 1024),
             (os.path.join(HERE, 'skyfield_banner.png'), banner, 1640, 460),
             (os.path.join(tmp, 'win.png'), svg(square(96) + mark(1.0), fill='#ffffff'), 1024, 1024),
             (os.path.join(tmp, 'phone.png'), svg(square(0) + mark(.74), fill='#ffffff'), 1024, 1024)]  # inside the round mask Android may use
     with ThreadPoolExecutor(5) as ex: list(ex.map(render, jobs))
-    Image.open(os.path.join(tmp, 'win.png')).convert('RGBA').save(P('SkyfieldFalcon.ico'), sizes=[(k, k) for k in (16, 24, 32, 48, 64, 128, 256)])
+    Image.open(os.path.join(tmp, 'win.png')).convert('RGBA').save(P('SkyfieldNavy.ico'), sizes=[(k, k) for k in (16, 24, 32, 48, 64, 128, 256)])
     phone = Image.open(os.path.join(tmp, 'phone.png')).convert('RGB')
     for n in (192, 512): phone.resize((n, n), Image.LANCZOS).save(P('Content', 'PhoneController', 'icon-%d.png' % n))
 
