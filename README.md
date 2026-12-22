@@ -101,8 +101,7 @@ python Tools\TerrainBuild\build_terrain.py build SourceArt\Terrain\Urseren . --c
 writes `Content/Raw/Valley_Heightmap.*` (heights relative to the airfield, z scale chosen to fit),
 `Valley_Photo.png` (4096 x 4096) and `Valley_Forest.r8` (forest map from the photo). It levels the
 runway and smooths the mown strip like a graded field. Then rebuild the level and the Nanite landscape
-(below): the level script replaces the landscape when the height scale changed. The old fictional
-valley is kept in `SourceArt/Terrain/Fictional`.
+(below): the level script replaces the landscape when the height scale changed.
 
 Sharp ground around the airfield: SWISSIMAGE 10 cm tiles (14 x 1 km, 664 MB, 2025 flight) in
 `SourceArt/Terrain/Urseren/ortho10`, then
