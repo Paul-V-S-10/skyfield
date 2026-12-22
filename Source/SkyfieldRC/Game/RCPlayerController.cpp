@@ -13,6 +13,7 @@
 #include "Engine/World.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Game/RCGameMode.h"
+#include "ImageUtils.h"
 #include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
@@ -40,6 +41,30 @@ int32 NearestStep(const float (&Steps)[N], float V)
 	for (int32 i = 1; i < N; ++i)
 		if (FMath::Abs(Steps[i] - V) < FMath::Abs(Steps[Best] - V)) Best = i;
 	return Best;
+}
+
+/** Saves the game window, menus included, to Saved/Screenshots. Slate is asked directly:
+ *  FScreenshotRequest drops a failed capture without a word. */
+void SaveWindowShot(const TCHAR* Name)
+{
+	const FString File = FPaths::ScreenShotDir() / FString::Printf(TEXT("UITour_%s.png"), Name);
+	const TSharedPtr<SWindow> Window = GEngine && GEngine->GameViewport ? GEngine->GameViewport->GetWindow() : nullptr;
+	TArray<FColor> Pixels;
+	FIntVector Size = FIntVector::ZeroValue;
+	const bool bTaken = Window.IsValid() && FSlateApplication::Get().TakeScreenshot(Window.ToSharedRef(), Pixels, Size);
+	bool bSaved = false;
+	if (bTaken && Size.X > 0 && Size.Y > 0 && Pixels.Num() == Size.X * Size.Y)
+	{
+		for (FColor& C : Pixels) C.A = 255;
+		bSaved = FImageUtils::SaveImageByExtension(*File, FImageView(Pixels.GetData(), Size.X, Size.Y));
+	}
+	if (bSaved)
+	{
+		UE_LOG(LogTemp, Display, TEXT("SkyfieldRC: UI tour screenshot %s"), Name);
+		return;
+	}
+	UE_LOG(LogTemp, Warning, TEXT("SkyfieldRC: UI tour screenshot %s FAILED (window %d, taken %d, %d x %d, %d pixels)"), Name,
+	       Window.IsValid() ? 1 : 0, bTaken ? 1 : 0, Size.X, Size.Y, Pixels.Num());
 }
 
 FString PercentOrOff(float V) { return V <= 0.001f ? FString(TEXT("OFF")) : FString::Printf(TEXT("%.0f%%"), V * 100.f); }
@@ -878,14 +903,11 @@ void ARCPlayerController::TourStep()
 	ARCGameMode* GM = GameMode();
 	ARCAircraftPawn* Ac = Aircraft();
 	if (!GM || !Ac || TourIndex < 0) return;
-	auto Shot = [](const TCHAR* Name) {
-		FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("UITour_%s"), Name), true, false);
-		UE_LOG(LogTemp, Display, TEXT("SkyfieldRC: UI tour screenshot %s"), Name);
-	};
+	auto Shot = [](const TCHAR* Name) { SaveWindowShot(Name); };
 	auto ModelIndex = [GM](const TCHAR* File) {
 		return GM->GetModels().IndexOfByPredicate([File](const FRCModelEntry& E) { return E.File == File; });
 	};
-	// a screenshot is taken at the end of the frame: each one gets a step of its own, before the next change
+	// each screenshot gets a step of its own, so the change before it has been drawn
 	float Next = 1.f;
 	switch (TourIndex++)
 	{

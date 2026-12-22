@@ -108,7 +108,7 @@ a:hover { color: #fff; text-decoration-color: var(--magenta); }
 .eyebrow { font-family: var(--f-pixel); font-size: 13px; letter-spacing: 0.14em; color: var(--dim); margin: 0 0 18px; text-transform: uppercase; }
 .eyebrow b { color: var(--amber); font-weight: 400; }
 .logo { display: flex; align-items: center; gap: clamp(14px, 2vw, 22px); }
-.logo .sun { flex: 0 0 auto; width: clamp(64px, 9vw, 104px); height: auto; filter: drop-shadow(0 0 18px rgba(255, 63, 180, 0.35)); }
+.logo .mark { flex: 0 0 auto; width: clamp(64px, 9vw, 104px); height: auto; }
 .logo-words { display: grid; gap: 10px; min-width: 0; }
 .logo-words .l1 { --pix-h: clamp(34px, 5.2vw, 56px); }
 .logo-words .l2 { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -368,13 +368,13 @@ footer.colophon .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-c
 <header class="hero">
   <div class="wrap hero-inner">
     <div>
-      <p class="eyebrow">Pilot's handbook <b>&middot;</b> November 2026</p>
+      <p class="eyebrow">Pilot's handbook <b>&middot;</b> December 2026</p>
       <div class="logo">
-        <svg class="sun" id="sun" viewBox="0 0 20 20" role="img" aria-label="Striped retro sun"></svg>
+        <svg class="mark" viewBox="-256 -256 512 512" role="img" aria-label="Skyfield RC logo: a white falcon on dark navy"><rect x="-256" y="-256" width="512" height="512" rx="96" fill="#0a0d1c"/><g fill="#fff"><path fill-rule="evenodd" transform="scale(1) translate(5 4)" d="M-230 44 C-176 -96 -56 -172 62 -164 C142 -158 198 -112 218 -22 C223 0 221 22 212 46 C204 10 186 -18 156 -34 C132 -47 104 -51 70 -50 C-30 -46 -130 -14 -230 44Z M56 -118 L136 -86 C106 -74 74 -84 56 -118Z M-206 102 C-118 16 -14 -22 94 -24 C76 18 30 40 -20 52 C-86 67 -146 74 -206 102Z M-160 156 C-106 108 -42 92 38 77 C10 126 -64 157 -160 156Z"/></g></svg>
         <div class="logo-words">
-          <h1 class="pix l1" data-pix="SKYFIELD" data-fill="g-ink" data-shadow="#ff3fb4" data-led="1">Skyfield</h1>
+          <h1 class="pix l1" data-pix="SKYFIELD" data-fill="#ffffff" data-shadow="#0a0d1c" data-led="1">Skyfield</h1>
           <div class="l2">
-            <span class="pix rc" data-pix="RC" data-fill="g-rc" data-shadow="#3cf0ff" data-led="1">RC</span>
+            <span class="pix rc" data-pix="RC" data-fill="#ffffff" data-shadow="#0a0d1c" data-led="1">RC</span>
             <span class="sub">
               <span class="pix" data-pix="ALPINE RC" data-fill="#a3b1d8" data-spacing="1.6">Alpine RC</span>
               <span class="pix" data-pix="FLIGHT SIMULATOR" data-fill="#a3b1d8" data-spacing="1.6">Flight simulator</span>
@@ -1030,22 +1030,6 @@ footer.colophon .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-c
         spacing: parseFloat(el.getAttribute("data-spacing") || "1")
       });
   });
-
-  // the striped retro sun from the title screen
-  var sun = document.getElementById("sun");
-  if (sun) {
-    var R = 10, gaps = { 11: 1, 13: 1, 15: 1, 17: 1, 18: 1 }, rects = "";
-    function lerp(a, b, t) { return Math.round(a + (b - a) * t); }
-    for (var r = 0; r < 2 * R; r++) {
-      if (gaps[r]) continue;
-      var yc = r + 0.5 - R, half = Math.round(Math.sqrt(Math.max(0, R * R - yc * yc)));
-      if (half <= 0) continue;
-      var t = r / (2 * R - 1);
-      var col = "rgb(" + lerp(255, 255, t) + "," + lerp(196, 63, t) + "," + lerp(71, 180, t) + ")";
-      rects += '<rect x="' + (R - half) + '" y="' + r + '" width="' + 2 * half + '" height="1" fill="' + col + '" shape-rendering="crispEdges"/>';
-    }
-    sun.innerHTML = rects;
-  }
 
   // chapter menu follows the reading position
   var links = Array.prototype.slice.call(document.querySelectorAll(".menu a"));

@@ -475,45 +475,31 @@ void SRCRootUI::PaintLogo(const FPainter& P, const FVector2f& S) const
 {
 	const float Bob = FMath::Sin(static_cast<float>(Now) * 1.4f) * 2.f;
 
-	// striped retro sun
-	const float D = 5.f;
-	const int32 R = 10;
-	const FVector2f Sun(0.f, 6.f + Bob);
-	P.Rounded(0, Sun - FVector2f(12.f, 12.f), FVector2f(2 * R * D + 24.f, 2 * R * D + 24.f), R * D + 12.f, Fade(Magenta, 0.10f));
-	P.Rounded(0, Sun + FVector2f(14.f, 10.f), FVector2f(2 * R * D - 28.f, 2 * R * D - 28.f), R * D - 14.f, Fade(Amber, 0.08f));
-	for (int32 r = 0; r < 2 * R; ++r)
-	{
-		// the stripes get wider towards the horizon
-		if (r == 11 || r == 13 || r == 15 || r == 17 || r == 18) continue;
-		const float Yc = r + 0.5f - R;
-		const int32 Half = FMath::RoundToInt32(FMath::Sqrt(FMath::Max(0.f, R * R - Yc * Yc)));
-		if (Half <= 0) continue;
-		const FLinearColor Col = FMath::Lerp(Amber, Magenta, r / (2.f * R - 1.f));
-		P.Box(1, Sun + FVector2f((R - Half) * D, r * D), FVector2f(2 * Half * D, D), Col);
-	}
-
-	// the falcon, flying across the sun; the dark copy behind it keeps the white readable on the amber
+	// the logo, as on the shortcut and phone icons: the white falcon on a dark navy tile (Docs/Brand/make_brand.py)
 	static const FSlateVectorImageBrush Falcon(FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir() / TEXT("UI/skyfield_logo.svg")),
 	                                           FVector2D(128.0, 128.0));
-	const FVector2f FalconSize(116.f, 116.f);
-	const FVector2f FalconPos = Sun + FVector2f(R * D, R * D) - FalconSize * 0.5f;
-	P.Image(2, FalconPos + FVector2f(3.f, 4.f), FalconSize, &Falcon, ESlateDrawEffect::None, Fade(Deep, 0.85f));
-	P.Image(3, FalconPos, FalconSize, &Falcon);
+	const FLinearColor Navy = FLinearColor::FromSRGBColor(FColor(10, 13, 28));
+	const float Tile = 104.f;
+	const FVector2f TilePos(0.f, 4.f + Bob);
+	const FVector2f FalconSize(Tile / 1.06f, Tile / 1.06f); // the SVG has the mark at 1.06, the icons at 1.0
+	P.Rounded(1, TilePos, FVector2f(Tile, Tile), Tile * 0.1875f, Navy);
+	P.Image(2, TilePos + (FVector2f(Tile, Tile) - FalconSize) * 0.5f, FalconSize, &Falcon);
 
-	// SKYFIELD / RC lettering with an RGB split, and a rare glitch flicker
-	const float TX = 2 * R * D + 22.f;
+	// SKYFIELD / RC lettering in the logo's colours, white with a navy edge, and a rare glitch flicker
+	const float TX = Tile + 20.f;
 	FPixelStyle Big = TitleStyle(7.f);
+	Big.Color = FLinearColor::White;
+	Big.Bottom = FLinearColor::Transparent;
+	Big.Shadow = Navy;
+	Big.Glow = Fade(Navy, 0.25f);
 	if (FMath::Fmod(Now, 7.0) < 0.12)
 	{
 		Big.Jitter = 1.f;
 		Big.Seed = static_cast<int32>(Now * 30.0);
 	}
 	P.Pixel(2, FVector2f(TX, 2.f + Bob), TEXT("SKYFIELD"), Big);
-	FPixelStyle Rc = TitleStyle(7.f);
-	Rc.Color = Amber;
-	Rc.Bottom = Magenta;
-	Rc.Shadow = Fade(Cyan, 0.7f);
-	Rc.Glow = Fade(Magenta, 0.07f);
+	FPixelStyle Rc = Big;
+	Rc.Jitter = 0.f;
 	const float Y2 = 2.f + 7.f * 7.f + 14.f + Bob;
 	const float RcW = P.Pixel(2, FVector2f(TX, Y2), TEXT("RC"), Rc).X;
 	FPixelStyle Sub = Pix(2.f, Dim);

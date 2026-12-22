@@ -5,6 +5,11 @@
 	"Description": "Skyfield RC - photoreal RC flight simulator using the CRRCSim flight model",
 	"Modules": [
 		{
+			"Name": "SkyfieldRCWindow",
+			"Type": "Runtime",
+			"LoadingPhase": "PreEarlyLoadingScreen"
+		},
+		{
 			"Name": "SkyfieldRC",
 			"Type": "Runtime",
 			"LoadingPhase": "Default",

@@ -85,8 +85,7 @@ struct FPainter
 	FVector2f ShadowText(int32 L, FVector2f Pos, const FString& Str, const FSlateFontInfo& Font, const FLinearColor& C, float AlignX = 0.f) const;
 	/** Pixel-font text (uses L .. L + 2). */
 	FVector2f Pixel(int32 L, FVector2f Pos, const FString& Str, const FPixelStyle& S, float AlignX = 0.f) const;
-	void Image(int32 L, FVector2f Pos, FVector2f Size, const FSlateBrush* Brush, ESlateDrawEffect Effects = ESlateDrawEffect::None,
-	           const FLinearColor& Tint = FLinearColor::White) const;
+	void Image(int32 L, FVector2f Pos, FVector2f Size, const FSlateBrush* Brush, ESlateDrawEffect Effects = ESlateDrawEffect::None) const;
 	/** A small key cap ("ESC", "F1"); returns its width (uses L .. L + 2). */
 	float KeyCap(int32 L, FVector2f Pos, const FString& Key, float Height = 26.f, const FLinearColor& Edge = FLinearColor::Transparent) const;
 	/** A retro LED meter: Count segments, Value 0..1 lit from the left, coloured From -> To. */

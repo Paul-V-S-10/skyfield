@@ -7,6 +7,6 @@ public class SkyfieldRCEditorTarget : TargetRules
 		Type = TargetType.Editor;
 		DefaultBuildSettings = BuildSettingsVersion.Latest;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
-		ExtraModuleNames.Add("SkyfieldRC");
+		ExtraModuleNames.AddRange(new string[] { "SkyfieldRC", "SkyfieldRCWindow" });
 	}
 }
