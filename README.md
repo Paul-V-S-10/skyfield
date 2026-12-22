@@ -1,3 +1,5 @@
+![Skyfield RC](Docs/Brand/skyfield_banner.png)
+
 # Skyfield RC — open-source RC flight simulator (Unreal Engine 5)
 
 **Fly radio-controlled model aircraft over a real Swiss alpine valley.** 22 aircraft with the
@@ -407,5 +409,6 @@ GPL-2.0. The flight model and aircraft files derive from CRRCSim. Ground texture
 shrub and grass models: Poly Haven (polyhaven.com), CC0. Spruce and birch: Quixel Megaplants via Fab
 (free, under Fab's licence for use in Unreal Engine projects; not redistributed in source form).
 Terrain and aerial photo: (c) swisstopo (swissALTI3D, SWISSIMAGE; free geodata, attribution required).
+The logo (`Docs/Brand`, drawn by `make_brand.py`) was made for this project.
 Menu music: "8Bit Title Screen" and "Dreaming of Victory" by Joth (opengameart.org), CC0 - credit
 appreciated, not required. The click, swipe and start sounds are synthesised for this game.
