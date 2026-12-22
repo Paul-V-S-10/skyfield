@@ -416,11 +416,12 @@ FVector2f FPainter::Pixel(int32 L, FVector2f Pos, const FString& Str, const FPix
 	return Size;
 }
 
-void FPainter::Image(int32 L, FVector2f Pos, FVector2f Size, const FSlateBrush* Brush, ESlateDrawEffect Effects) const
+void FPainter::Image(int32 L, FVector2f Pos, FVector2f Size, const FSlateBrush* Brush, ESlateDrawEffect Effects,
+                     const FLinearColor& Tint) const
 {
 	if (!Brush || Size.X <= 0.f || Size.Y <= 0.f) return;
 	FSlateDrawElement::MakeBox(Out, Layer + L, Geo.ToPaintGeometry(Size, FSlateLayoutTransform(Offset + Pos)), Brush, Effects,
-	                           FLinearColor(1.f, 1.f, 1.f, Opacity));
+	                           Fade(Tint, Opacity));
 	Use(L);
 }
 

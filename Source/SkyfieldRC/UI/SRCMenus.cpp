@@ -2,7 +2,9 @@
 #include "UI/SRCScreens.h"
 
 #include "Aircraft/RCAircraftPawn.h"
+#include "Brushes/SlateImageBrush.h"
 #include "Game/RCGameMode.h"
+#include "Misc/Paths.h"
 #include "UI/SRCWidgets.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SSpacer.h"
@@ -489,6 +491,14 @@ void SRCRootUI::PaintLogo(const FPainter& P, const FVector2f& S) const
 		const FLinearColor Col = FMath::Lerp(Amber, Magenta, r / (2.f * R - 1.f));
 		P.Box(1, Sun + FVector2f((R - Half) * D, r * D), FVector2f(2 * Half * D, D), Col);
 	}
+
+	// the falcon, flying across the sun; the dark copy behind it keeps the white readable on the amber
+	static const FSlateVectorImageBrush Falcon(FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir() / TEXT("UI/skyfield_logo.svg")),
+	                                           FVector2D(128.0, 128.0));
+	const FVector2f FalconSize(116.f, 116.f);
+	const FVector2f FalconPos = Sun + FVector2f(R * D, R * D) - FalconSize * 0.5f;
+	P.Image(2, FalconPos + FVector2f(3.f, 4.f), FalconSize, &Falcon, ESlateDrawEffect::None, Fade(Deep, 0.85f));
+	P.Image(3, FalconPos, FalconSize, &Falcon);
 
 	// SKYFIELD / RC lettering with an RGB split, and a rare glitch flicker
 	const float TX = 2 * R * D + 22.f;

@@ -2,6 +2,7 @@
   Docs/Brand/          skyfield_logo.svg (page text colour), _black / _white SVG + PNG, skyfield_banner.png
   SkyfieldRC.ico       Windows shortcut icon
   Content/PhoneController/icon-192.png, icon-512.png   phone controller (home screen)
+  Content/UI/skyfield_logo.svg   the simulator's title screen
 Needs Microsoft Edge (renders the SVG) and Pillow.  usage: python Docs/Brand/make_brand.py"""
 import os, subprocess, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
@@ -48,6 +49,8 @@ def main():
     black, white = svg(mark(1.06), fill='#000000'), svg(mark(1.06), fill='#ffffff')
     for name, s in (('skyfield_logo', svg(mark(1.06))), ('skyfield_logo_black', black), ('skyfield_logo_white', white)):
         with open(os.path.join(HERE, name + '.svg'), 'w', encoding='utf-8') as f: f.write(s)
+    os.makedirs(P('Content', 'UI'), exist_ok=True)
+    with open(P('Content', 'UI', 'skyfield_logo.svg'), 'w', encoding='utf-8') as f: f.write(white)
     square = lambda r: '<rect x="-256" y="-256" width="512" height="512" rx="%d" fill="%s"/>' % (r, NAVY)
     text = ('<g font-family="Bahnschrift, DIN Alternate, Segoe UI, sans-serif" transform="translate(565 284) skewX(-10)"><text font-size="160" font-weight="700" letter-spacing="5">SKYFIELD'
             '<tspan font-weight="300" dx="34">RC</tspan></text></g>')
